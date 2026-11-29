@@ -8,6 +8,12 @@ vim.filetype.add({
 
 vim.filetype.add({
   extension = {
+    m = "matlab",
+  },
+})
+
+vim.filetype.add({
+  extension = {
     puml = "plantuml",
   },
 })
