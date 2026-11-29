@@ -189,3 +189,5 @@ require("config.command.a_trim")
 -- require("config.command.a_markdown")
 -- require("config.command.a_filesearch")
 -- require("config.command.a_ripgrep")
+
+vim.treesitter.language.register("matlab", "octave")
