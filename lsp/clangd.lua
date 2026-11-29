@@ -1,6 +1,6 @@
 return {
   cmd = {
-    "/home/ivan/.config/nvim-pde-local/mason/bin/clangd",
+    "/home/ivan/.local/share/nvim/mason/bin/clangd",
     "--background-index",
     "--clang-tidy",
     "--completion-style=detailed",
