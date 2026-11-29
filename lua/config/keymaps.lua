@@ -84,19 +84,13 @@ map.set(
   options
 )
 map.set("n", "E", vim.diagnostic.open_float, options)
-map.set(
-  "n",
-  "ne",
-  "<cmd>lua vim.diagnostic.goto_next({ severity = vim.diagnostic.severity.ERROR })<CR>",
-  options
-)
-map.set(
-  "n",
-  "nw",
-  "<cmd>lua vim.diagnostic.goto_next({ severity = vim.diagnostic.severity.WARNING})<CR>",
-  options
-)
 
+vim.keymap.set("n", "]d", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Próximo diagnóstico" })
+vim.keymap.set("n", "[d", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Diagnóstico anterior" })
 -- Clipboard
 -- Copy
 --vim.keymap.set("v", "<C-c>", '"+y')
@@ -192,6 +186,7 @@ vim.keymap.set("n", "<leader>cdr", function()
   end
 end, { desc = "CD para raiz do projeto" })
 
+-- ---------------------------------------------------------------------------
 local filein = require("my.filein")
 
 vim.keymap.set("n", "]f", function()
@@ -201,3 +196,42 @@ end, { silent = true, desc = "Próximo arquivo do diretório" })
 vim.keymap.set("n", "[f", function()
   filein.jump(-vim.v.count1)
 end, { silent = true, desc = "Arquivo anterior do diretório" })
+
+-- ---------------------------------------------------------------------------
+-- <leader>sp   " liga
+-- <leader>sp   " desliga
+-- ]s           " próximo erro
+-- [s           " erro anterior
+-- z=           " sugestões
+-- zg           " adiciona palavra ao dicionário
+
+local spell_dir = vim.fn.stdpath("config") .. "/spell/"
+
+vim.opt.spellfile = spell_dir .. "pt.utf-8.add"
+
+vim.keymap.set("n", "<leader>sp", function()
+  vim.opt.spell = not vim.opt.spell:get()
+
+  if vim.opt.spell:get() then
+    vim.opt.spelllang = "pt"
+    vim.notify("Spell PT-BR: ON", vim.log.levels.INFO)
+  else
+    vim.notify("Spell PT-BR: OFF", vim.log.levels.INFO)
+  end
+end, { desc = "Toggle spell check PT-BR" })
+
+--
+--
+-- Terminal:
+-- Ctrl-U  -> corta do cursor até o início da linha
+-- Ctrl-K  -> corta do cursor até o fim
+-- Ctrl-Y  -> cola o último texto cortado
+-- require("config.cmdline").setup()
+
+-- <C-u>   corta até o início
+-- <C-k>   corta até o final
+-- <C-w>   corta a palavra anterior
+-- <M-BS>  corta a palavra anterior
+-- <M-d>   corta a próxima palavra
+-- <C-y>   cola o último corte
+require("my.readline").setup()
