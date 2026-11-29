@@ -9,6 +9,7 @@ require("my.terminal")
 require("my.file-explorer")
 require("my.file-search")
 require("my.cursor-animation")
+require("my.filetype")
 
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("astro")
