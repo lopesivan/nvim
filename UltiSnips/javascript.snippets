@@ -1,0 +1,11 @@
+# javascript.snippets - Snippets for javascript file type
+
+global !p
+from javascript_snippets import (
+	semi, space_before_function_paren, keyword_spacing
+)
+endglobal
+
+snippet log
+console.log(${1:${VISUAL}})`!p snip.rv = semi(snip)`${0}
+endsnippet
