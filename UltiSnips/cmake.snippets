@@ -1,0 +1,80 @@
+# cmake.snippets - Snippets para arquivos CMake
+
+# Sobre opções de expansão (`UltiSnips`):
+# - b  → (beginning) snippet só é expandido se o gatilho estiver no início da linha.
+# - i  → (inline) snippet pode ser expandido em qualquer posição da linha.
+# - A  → (auto) snippet é expandido automaticamente assim que o gatilho é digitado.
+#
+# Dica:
+# - $0 indica onde o cursor ficará ao final da expansão.
+# - Você pode navegar entre campos com <c-k> / <c-j>.
+#############################################
+
+# Define padrão C++17
+snippet cpp17 "Define C++17 como padrão" b
+# Padrões do C++
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+$0
+endsnippet
+
+# Ativa saída detalhada (verbose) e geração de compile_commands.json
+snippet verbose "Ativar modo verbose no CMake" b
+# Opções de build para debug
+set(CMAKE_VERBOSE_MAKEFILE ON)              # Mostra comandos durante a compilação
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)       # Gera compile_commands.json para LSP
+$0
+endsnippet
+
+### ✅ **1. Estrutura mínima de um projeto CMake**
+snippet base "CMake mínimo para projeto" b
+cmake_minimum_required(VERSION ${1:3.16})
+project(${2:ProjectName} VERSION ${3:1.0} LANGUAGES CXX)
+
+$0
+endsnippet
+
+### ✅ **2. Criar executável padrão**
+snippet exe "add_executable básico" b
+add_executable(${1:target_name}
+    ${2:main.cpp}
+)
+$0
+endsnippet
+
+### ✅ **3. Criar biblioteca**
+snippet lib "add_library básico" b
+add_library(${1:lib_name}
+    ${2:source1.cpp} ${3:source2.cpp}
+)
+$0
+endsnippet
+
+### ✅ **4. Definir tipo de build (Debug/Release)**
+snippet buildtype "Definir tipo de build" b
+# Define tipo de build padrão, se não especificado
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE ${1:Debug} CACHE STRING "Build type" FORCE)
+endif()
+$0
+endsnippet
+
+### ✅ **5. Warnings para compilador (GCC/Clang)**
+snippet warnings "Ativar warnings padrão" b
+# Flags de warning para GCC/Clang
+if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+$0
+endsnippet
+
+### ✅ **6. Incluir diretórios**
+snippet include "Adicionar include directories" i
+target_include_directories(${1:target}
+    PUBLIC
+        ${2:include}
+)
+$0
+endsnippet
+
+
