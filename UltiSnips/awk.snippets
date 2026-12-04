@@ -1,0 +1,20 @@
+# awk.snippets - Snippets for awk file type
+
+global !p
+from Cheetah.Template import Template
+import px.snippets
+endglobal
+
+post_jump "px.snippets.expand(snip)"
+snippet s "Shebang se primeira linha" "snip.line == 0" Ae
+_skeleton$1
+endsnippet
+
+snippet _skeleton "Skeleton" b
+#!`which env` -S awk -f
+$0
+endsnippet
+
+snippet _modelawk "skeleton" b
+code here ...
+endsnippet
