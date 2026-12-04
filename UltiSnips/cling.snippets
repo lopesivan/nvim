@@ -1,0 +1,52 @@
+# cling.snippets - Snippets for cling file type
+
+global !p
+from Cheetah.Template import Template
+import px.snippets
+endglobal
+
+post_jump "px.snippets.expand(snip)"
+snippet s "Shebang se primeira linha" "snip.line == 0" Ae
+_shebang$1
+endsnippet
+
+# "cling",
+# "-std=c++17",
+# "-x",
+# "c++",
+
+snippet _shebang "Skeleton" b
+#!`which env` -S cling --nologo --std=c++17
+$0
+endsnippet
+
+#############################################
+# cmake.snippets - Snippets para arquivos CMake
+#
+# Sobre opções de expansão (`UltiSnips`):
+# - b  → (beginning) snippet só é expandido se o gatilho estiver no início da linha.
+# - i  → (inline) snippet pode ser expandido em qualquer posição da linha.
+# - A  → (auto) snippet é expandido automaticamente assim que o gatilho é digitado.
+#
+# Dica:
+# - $0 indica onde o cursor ficará ao final da expansão.
+# - Você pode navegar entre campos com <c-k> / <c-j>.
+#############################################
+
+snippet _skeleton "Skeleton" b
+#!/usr/bin/env -S cling --nologo --std=c++11
+
+// modes:
+//   --std=c++11
+//   --std=c++14
+//   --std=c++1z
+
+//#include <vector>
+//#include <iostream>
+//std::vector<int> v = {1,2,3,4,5}; v[0]++;
+//std::cout << "v[0]=" << v[0] <<"\n";
+//.L 01/min_int.cpp
+$0
+.q /* End */
+endsnippet
+
