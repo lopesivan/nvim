@@ -1,0 +1,312 @@
+# c.snippets - Snippets for c file type
+
+#snippet c "Variável representando uma constante" i
+#const `!p snip.rv = snip.v.text.split()[0]` `!p snip.rv = snip.v.text.split()[1].upper()` = ${2:lvalue};$0
+#endsnippet
+
+global !p
+import px.snippets
+from vimsnippets import complete
+from Cheetah.Template import Template
+endglobal
+
+snippet _skeleton "Skeleton" b
+`!v skeleton#Skel()`
+endsnippet
+
+snippet _bbb "Skeleton" b
+Big brother brasil
+endsnippet
+
+# # test: OK
+# snippet c "Constante" b
+# const ${1:int} /* ${2:${VISUAL:const_name}} */ `!p snip.rv = t[2].upper()` = ${3:lvalue};
+# endsnippet
+
+# test: OK
+snippet mylog "MYLOG" b
+#define MYLOG(FormatLiteral, ...)                                    \
+  fprintf(stderr, "%s(%u): " FormatLiteral "\n", __FILE__, __LINE__, \
+          __VA_ARGS__)
+// MYLOG("Too many balloons %u", 42);
+$0
+endsnippet
+
+# test: OK
+# Use:
+#n
+# ^
+# Cursor em "K"
+# seleciono Kiko no VISUAL
+# <tab>
+# escrevo "n"
+# <tab>
+#out:
+# Kiko = NULL;
+snippet n "var = NULL" w
+${1:${VISUAL:var}} = NULL;$0
+endsnippet
+
+# Use:
+# Vector;
+# ^cursor em "v"
+# viW <tab>
+# escrevo "v2"
+# <tab>
+#out:
+#std::unique_ptr<Vim> cursor
+# snippet v2 "Vector 2d" i
+# ${1:`!p snip.rv = snip.v.text.strip("*") or "vector"`} := <$2,$3>;
+# $0
+# endsnippet
+
+snippet nelm "Number of elements" w
+sizeof(${1:${VISUAL:array}})/sizeof($1[0])
+endsnippet
+
+snippet rs "return EXIT_SUCCESS"
+return EXIT_SUCCESS;
+endsnippet
+
+snippet rf "return EXIT_FAILURE"
+return EXIT_FAILURE;
+endsnippet
+
+snippet hpgcc "hpgcc main" b
+/* INPUT: ${1:${VISUAL}}*/
+/* INPUT:`seq -s"+" 5| bc` */
+`!p
+import os
+
+view = os.path.expandvars("$HOME/.config/nvim-pde/cheetah/new/hpgcc.cheetah")
+data=[]
+data.append(str(t[1]))
+docker_version=os.popen("docker --version")
+dataout = Template(open(view).read(), searchList=[{'data': data,
+'docker_version': docker_version.read().strip()}])
+`
+`!p snip.rv = dataout`
+endsnippet
+
+# Nota:
+# Os arquivos python ficam aqui:
+# ~/.config/nvim/site/pack/packer/start/ultisnips/pythonx
+snippet teste "testeando python cheetah" b
+`!p
+
+# Make fake data (and call it 'data')
+data  = []
+count = 1
+for x in range(0,50):
+    point = random.randint(5,200)
+    data.append((count,point))
+    count += 1
+`
+
+`!p
+view = os.path.expandvars("$HOME/.config/nvim-pde/cheetah/exemplo/data_csv.cheetah")
+dataout = Template(open(view).read(), searchList=[{'data': data}])
+open('data.csv','w').write(str(dataout))
+`
+`!p snip.rv = dataout`
+endsnippet
+
+# # funcionamento:
+# if (v<x<z)█
+#           ^-- cursor aqui
+# na posicao indicada aperto Ctrl+a e a condicao é altereda
+# para:
+# if ((v<x) && (x<z))
+
+# (x < z < y) => (x<z) && (z<y)
+snippet "\(\s*(\S+)\s*<\s*(\S+)\s*<\s*(\S+)\s*\)" "(x < z < y)" r
+${1:`!p snip.rv = '(({0}<{1}) && ({1}<{2}))'.format(match.group(1),match.group(2), match.group(3))`}$0
+endsnippet
+
+# --- Character types ---
+snippet char "Character types" i
+${1|char16_t,char32_t,wchar_t|}${0}
+endsnippet
+
+# --- Signed integer types ---
+snippet signed "Integer types (signed)" iw
+signed ${1|char,short int,int,long int,long long int|}${0}
+endsnippet
+
+# --- Unsigned integer types ---
+snippet unsigned "Integer types (unsigned)" iw
+unsigned ${1|char,short int,int,long int,long long int|}${0}
+endsnippet
+
+snippet debug "DEBUG" b
+#ifdef DEBUG /* ███████████████████████████████████████ */
+    $0
+#endif /*       ███████████████████████████████████████ */
+endsnippet
+
+snippet funcd "function description" b
+/*
+ * ${1:${VISUAL:function description \`fun\`}}.
+ */
+endsnippet
+
+snippet boxc "Ascii box Ansic"
+`!p width = len(t[1])`
+`!p snip.rv = "/*" + "*" * (width+2) + "*"`
+ * ${1:`!p snip.rv = snip.v.text or "Comment Here!"`}`!p snip.rv = " " * (width - len(t[1])) + " *"`
+`!p snip.rv = " *" + "*" * (width+2) + "*/"`
+
+$0
+endsnippet
+
+snippet boxm "Ascii box Ansic"
+`!p width = len(t[1])`
+`!p snip.rv = "/*" + "*" * (width+2) + "*"`
+`!p snip.rv = " *" + " " * (width+2) + "*"`
+ * ${1:`!p snip.rv = snip.v.text or "Comment Here!"`}`!p snip.rv = " " * (width - len(t[1])) + " *"`
+`!p snip.rv = " *" + " " * (width+2) + "*"`
+`!p snip.rv = " *" + "*" * (width+2) + "*/"`
+
+$0
+endsnippet
+
+
+# --- HEADERS até a linha 5 -------------------------------------------------
+# stdio.h
+snippet stdio  "<stdio.h>" b
+#include <stdio.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet io   "stdio" "snip.line < 5" bAe
+stdio$1
+endsnippet
+
+# stdlib.h
+snippet stdlib "<stdlib.h>" b
+#include <stdlib.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet sl  "stdlib" "snip.line < 5" bAe
+stdlib$1
+endsnippet
+
+# math.h
+snippet math   "<math.h>" b
+#include <math.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet ma  "math" "snip.line < 5" bAe
+math$1
+endsnippet
+
+# string.h
+snippet string "<string.h>" b
+#include <string.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet str  "string" "snip.line < 5" bAe
+string$1
+endsnippet
+
+# limits.h
+snippet limits "<limits.h>" b
+#include <limits.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet li  "limits" "snip.line < 5" bAe
+limits$1
+endsnippet
+
+# ctype.h
+snippet ctype  "<ctype.h>" b
+#include <ctype.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet ct  "ctype" "snip.line < 5" bAe
+ctype$1
+endsnippet
+
+# time.h
+snippet time   "<time.h>" b
+#include <time.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet ti  "time" "snip.line < 5" bAe
+time$1
+endsnippet
+
+# stdbool.h
+snippet stdbool "<stdbool.h>" b
+#include <stdbool.h>
+$0
+endsnippet
+
+post_jump "px.snippets.expand(snip)"
+snippet bo "stdbool" "snip.line < 5" bAe
+stdbool$1
+endsnippet
+# ============================================================================
+
+## PT #######################################################################
+##############################################################################
+snippet cc "jp template"
+`!v expand(projectionist#query('CC')[0][1])`
+endsnippet
+
+snippet ld "jp template"
+`!v expand(projectionist#query('LD')[0][1])`
+endsnippet
+
+# var1 = valor2
+# +<tab>
+#
+# var1 = valor2
+# var1 +=
+snippet + "var +=" "re.match('\s*(.*?)\s*:?=', snip.buffer[snip.line-1])" ie
+`!p snip.rv = snip.context.group(1)` += $1
+endsnippet
+##############################################################################
+
+#snippet _skeleton " Skeleton
+#snippet _bbb      " Skeleton
+#snippet c         " Constante
+#snippet mylog     " MYLOG
+#snippet n         " var = NULL
+#snippet nelm      " Number of elements
+#snippet rs        " return EXIT_SUCCESS
+#snippet rf        " return EXIT_FAILURE
+#snippet hpgcc     " hpgcc main
+#snippet teste     " testeando python cheetah
+#snippet (x<y<z)   " \(\s*(\S+)\s*<\s*(\S+)\s*<\s*(\S+)\s*\)
+#snippet char      " Character types
+#snippet signed    " Integer types (signed)
+#snippet unsigned  " Integer types (unsigned)
+#snippet debug     " DEBUG
+#snippet funcd     " function description
+#snippet boxc      " Ascii box Ansic
+#snippet boxm      " Ascii box Ansic
+#snippet io        " stdio
+#snippet sl        " stdlib
+#snippet ma        " math
+#snippet str       " string
+#snippet li        " limits
+#snippet ct        " ctype
+#snippet ti        " time
+#snippet bo        " stdbool
+#snippet cc        " jp template
+#snippet ld        " jp template
+#snippet +         " var +=
