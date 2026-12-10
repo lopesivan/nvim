@@ -16,7 +16,7 @@ return {
       -- 🔑 Recarrega snippets ao salvar em qualquer arquivo
       vim.api.nvim_create_autocmd("BufWritePost", {
         callback = function()
-          require("config.luasnip").setup()
+          require("my.luasnip").setup()
           -- vim.notify("LuaSnip recarregado", vim.log.levels.INFO)
         end,
       })
