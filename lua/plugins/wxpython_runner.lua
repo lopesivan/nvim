@@ -3,7 +3,7 @@
 return {
   {
     name = "local-wxpython-runner",
-    dir = string.format("%s/my/wxpython_runner", vim.fn.stdpath("config")),
+    dir = string.format("%s/my/wxpython-runner", vim.fn.stdpath("config")),
     dev = true, -- Avisa ao Lazy para usar a pasta local sem checar commits remotos
     ft = "python",
     cmd = {
