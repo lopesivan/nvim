@@ -23,12 +23,6 @@ vim.api.nvim_set_keymap(
 vim.api.nvim_set_keymap("i", "<A-z>", "<", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("i", "<A-x>", ">", { noremap = true, silent = true })
 
--- navigate buffers
-map.set("n", "<C-Left>", "<C-w><Left>", options)
-map.set("n", "<C-Right>", "<C-w><Right>", options)
-map.set("n", "<C-Up>", "<C-w><Up>", options)
-map.set("n", "<C-Down>", "<C-w><Down>", options)
-
 -- Resize vertically
 vim.keymap.set("n", "<C-w><Left>", ":vertical resize -5<CR>", options)
 vim.keymap.set("n", "<C-w><Right>", ":vertical resize +5<CR>", options)
