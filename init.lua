@@ -11,6 +11,7 @@ require("my.file-search")
 require("my.cursor-animation")
 require("my.filetype")
 require("my.globals")
+--require("my.winbar")
 
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("astro")
